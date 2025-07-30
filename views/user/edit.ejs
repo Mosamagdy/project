@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Customer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #212529;
+      color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    label, h1 {
+      color: #ffffff;
+    }
+    .form-control, .form-select {
+      background-color: #343a40;
+      border: 1px solid #6c757d;
+      color: #ffffff;
+    }
+    .form-control:focus, .form-select:focus {
+      background-color: #343a40;
+      color: #ffffff;
+      border-color: #0d6efd;
+      box-shadow: none;
+    }
+    .btn-success {
+      background-color: #0d6efd;
+      border-color: #0d6efd;
+      color: #ffffff;
+    }
+    .btn-success:hover {
+      background-color: #0b5ed7;
+      border-color: #0a58ca;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4">
+    <h1>Edit Customer</h1>
+    <form action="/edit/<%= user._id %>?_method=PUT" method="POST">
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="firstName" class="form-label">First Name:</label>
+          <input type="text" id="firstName" name="firstName" class="form-control" value="<%= user.firstName %>" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="lastName" class="form-label">Last Name:</label>
+          <input type="text" id="lastName" name="lastName" class="form-control" value="<%= user.lastName %>" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email:</label>
+        <input type="email" id="email" name="email" class="form-control" value="<%= user.email %>" required>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label for="gender" class="form-label">Gender:</label>
+          <select name="gender" class="form-select">
+            <option value="Male" <%= user.gender === 'Male' ? 'selected' : '' %>>Male</option>
+            <option value="Female" <%= user.gender === 'Female' ? 'selected' : '' %>>Female</option>
+            <option value="" <%= !user.gender ? 'selected' : '' %>>Not Specified</option>
+          </select>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label for="age" class="form-label">Age:</label>
+          <input type="number" id="age" name="age" class="form-control" value="<%= user.age %>" min="0">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="country" class="form-label">Country:</label>
+        <input type="text" id="country" name="country" class="form-control" value="<%= user.country %>">
+      </div>
+
+      <button type="submit" class="btn btn-success">Update</button>
+    </form>
+  </div>
+</body>
+</html>
