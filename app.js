@@ -8,13 +8,13 @@ const connectLiveReload = require('connect-livereload');
 const app = express();
 const port = 3000;
 
-// ✅ Models
+
 const Customer = require("./models/customerSchema");
 const User = require('./models/userSchema');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// ✅ Routes
+
 const authRoutes = require('./routes/auth');
 
 // ✅ Middleware — لازم تيجي الأول
@@ -23,9 +23,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride('_method'));
 app.use(express.static('public'));
 app.use(connectLiveReload());
-app.use(authRoutes); // بعد تفعيل الميدل وير 👌
+app.use(authRoutes); 
 
-// ✅ Livereload
 const liveReloadServer = livereload.createServer();
 liveReloadServer.watch([
   path.join(__dirname, 'public'),
@@ -49,7 +48,7 @@ mongoose.connect('mongodb+srv://mosaelwayly:292RmrQLXD4fs8Pjn@cluster0.ahivh1q.m
     console.log(`✅ Server running at: http://localhost:${port}`);
   });
 })
-.catch((err) => console.error('❌ Connection error:', err));
+.catch((err) => console.error(' Connection error============:', err));
 
 // ✅ Routes
 
@@ -169,11 +168,11 @@ app.get('/register', (req, res) => {
 });
 
 app.post('/register', async (req, res) => {
-  const { email, password, gender, age, country } = req.body;
+  const { name, email, password, gender, age, country } = req.body;
 
-  // ✅ فحص القيم الأساسية
+
   if (!email || !password) {
-    return res.status(400).send("❗️Email and password are required.");
+    return res.status(400).send("Email and password are required.");
   }
 
   try {
@@ -183,13 +182,20 @@ app.post('/register', async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const newUser = new User({ email, password: hashedPassword, gender, age, country });
-    await newUser.save();
+    const newUser = new User({
+      name,
+      email,
+      password: hashedPassword,
+      gender,
+      age,
+      country
+    });
 
+    await newUser.save();
     res.status(201).send("✅ Registration successful!");
   } catch (err) {
     console.error("Registration error:", err);
-    res.status(500).send("🚨 Server error during registration.");
+    res.status(500).send(" Server error during registration.");
   }
 });
 
@@ -199,17 +205,17 @@ app.post('/login', async (req, res) => {
   try {
     const user = await User.findOne({ email });
     if (!user) {
-      return res.status(401).send("❌ Email not found.");
+      return res.status(401).send(" Email not found.");
     }
 
     const match = await bcrypt.compare(password, user.password);
     if (!match) {
-      return res.status(401).send("❌ Incorrect password.");
+      return res.status(401).send(" Incorrect password.");
     }
 
     res.status(200).send("✅ Login successful");
   } catch (err) {
     console.error("Login error:", err);
-    res.status(500).send("🚨 Server error during login.");
+    res.status(500).send(" Server error during login.");
   }
 });

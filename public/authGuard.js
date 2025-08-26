@@ -1,9 +1,11 @@
 function logout() {
   localStorage.removeItem('isLoggedIn');
-  window.location.href = '/login';
+  window.location.replace('/login'); // يستخدم replace عشان يمنع الرجوع بالـ back button
 }
 
-if (!localStorage.getItem('isLoggedIn') &&
-    !['/login', '/register'].includes(window.location.pathname)) {
-  window.location.href = '/login';
+const publicRoutes = ['/login', '/register'];
+const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+if (!isLoggedIn && !publicRoutes.includes(window.location.pathname)) {
+  window.location.replace('/login');
 }

@@ -194,7 +194,7 @@
         </li>
       <script>
   function logout() {
-    alert("Logging out..."); // للتأكيد إن الدالة اشتغلت
+    alert("Logging out...");
     localStorage.removeItem('isLoggedIn');
     window.location.href = '/login';
   }
@@ -245,7 +245,7 @@
       <% if (!arr || arr.length===0) { %>
         <h1 class="text-center mt-5">No Data</h1>
         <% } else { %>
-<table class="table table-bordered table-striped text-center mx-auto mt-5" style="width: 99%">
+<table class="table table-bordered table-striped text-center mx-auto mt-5 table-responsive" style="width: 99%">
   <thead class="table-dark">
     <tr>
       <th>#</th>
@@ -278,22 +278,53 @@
           }) %>
         </td>
         <td>
-          <a class="btn btn-sm btn-primary" href="./user/<%= item._id %>" title="View">
+          <a class="btn btn-sm btn-primary mb-1" href="./user/<%= item._id %>" title="View">
             <i class="bi bi-eye"></i>
           </a>
-          <a class="btn btn-sm btn-warning" href="./edit/<%= item._id %>" title="Edit">
+          <a class="btn btn-sm btn-warning mb-1" href="./edit/<%= item._id %>" title="Edit">
             <i class="bi bi-pencil"></i>
           </a>
-<form action="/delete/<%= item._id %>?_method=DELETE" method="POST" style="display: inline;">
-  <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-    <i class="bi bi-trash"></i>
-  </button>
-</form>
+          <form action="/delete/<%= item._id %>?_method=DELETE" method="POST" style="display: inline;">
+            <button type="submit" class="btn btn-sm btn-danger mb-1" title="Delete">
+              <i class="bi bi-trash"></i>
+            </button>
+          </form>
         </td>
       </tr>
     <% }) %>
   </tbody>
 </table>
+
+<!-- ✅ Media Queries -->
+<style>
+  /* تصغير حجم النص في الموبايل */
+  @media (max-width: 768px) {
+    table th, table td {
+      font-size: 12px;
+      padding: 6px;
+    }
+    .btn-sm {
+      font-size: 11px;
+      padding: 4px 6px;
+    }
+  }
+
+  /* للشاشات الصغيرة جداً */
+  @media (max-width: 576px) {
+    table {
+      font-size: 11px;
+    }
+    table th, table td {
+      padding: 4px;
+    }
+    .btn-sm {
+      display: block;
+      width: 100%;
+      margin-bottom: 4px;
+    }
+  }
+</style>
+
           <% } %>
 
 
